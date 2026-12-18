@@ -357,6 +357,42 @@ Lệnh `sg` chạy một lệnh với quyền của một nhóm mà tài khoản
 
 ---
 
+## Bước 12. Tách driver OLED thành component dùng chung + viết `audio_test` (test mic)
+
+**Đã làm:**
+
+- Chuyển `oled.c`/`oled.h` từ `oled_test/main/` sang [components/oled/](components/oled/). Mỗi project khai báo `set(EXTRA_COMPONENT_DIRS ../components)` trong `CMakeLists.txt` và thêm `REQUIRES oled`.
+  - **Vì sao:** project nào cũng cần màn hình (oled_test, audio_test, firmware chính sau này). Nếu copy file sang từng project thì sửa một lỗi (như hàm bus recovery ở bước 9) phải sửa ở nhiều chỗ. Dùng `git mv` để giữ được lịch sử của file.
+- Tạo [audio_test/](audio_test/), dùng chung `sdkconfig.defaults` với oled_test (cấu hình N16R8).
+- Đã build lại `oled_test` sau khi tách: vẫn thành công.
+
+### Giải thích code `audio_test/main/mic.c`
+
+| Cấu hình | Vì sao |
+|---|---|
+| `I2S_NUM_0`, `I2S_ROLE_MASTER` | ESP32 tạo xung BCLK và WS cho mic. INMP441 chỉ chạy được ở chế độ slave. Dùng I2S0 cho mic để dành I2S1 cho loa (KE_HOACH.md 2.2). |
+| `dma_desc_num = 6`, `dma_frame_num = 240` | 6 buffer × 15ms = 90ms đệm. Trong lúc CPU bận gửi một khung hình lên OLED (khoảng 23ms), DMA vẫn tiếp tục nhận âm thanh nên không bị mất mẫu. |
+| `I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(32BIT, MONO)` | INMP441 xuất theo chuẩn Philips I2S: dữ liệu 24-bit, căn theo bit cao, nằm trong khung 32-bit. Phải đọc 32-bit, nếu đọc 16-bit sẽ mất dữ liệu. |
+| `slot_mask = I2S_STD_SLOT_LEFT` | Chân L/R của mic nối GND nên mic chỉ gửi ở nửa khung WS = 0, tức kênh trái. Đọc nhầm kênh thì sẽ nhận toàn số 0. |
+| `mclk = I2S_GPIO_UNUSED` | INMP441 không cần master clock, nên tiết kiệm được một chân. |
+
+### Giải thích code `audio_test/main/main.c`
+
+- **`raw >> 8`:** bỏ 8 bit thấp vô nghĩa, lấy mẫu 24-bit có dấu. Dùng dịch phải số học nên giữ đúng dấu.
+- **Lọc DC** `dc += (s - dc) / 4096`: INMP441 có một độ lệch DC nhỏ. Nếu không trừ đi, RMS sẽ luôn cao giả tạo, kể cả khi phòng hoàn toàn im lặng. Đây là bộ lọc thông thấp một cực, với hằng số thời gian 4096 mẫu ≈ 0.26 giây. Lấy tín hiệu trừ đi đầu ra của nó thì được bộ lọc thông cao.
+- **dBFS → dB SPL:**
+  - dBFS = 20·log10(RMS / 2²³), trong đó 2²³ là biên độ tối đa của mẫu 24-bit.
+  - Datasheet INMP441 ghi độ nhạy **−26 dBFS tại 94 dB SPL**, nên SPL ≈ dBFS + 120.
+  - Đây là ước lượng: chưa hiệu chuẩn, chưa áp trọng số A.
+- **Phát hiện "NO DATA":** khối mẫu toàn số 0, hoặc min = max (giá trị không đổi khi dây SD bị hở). Khi đó màn hình gợi ý kiểm tra dây, không hiển thị số dB vô nghĩa.
+- **Khối 512 mẫu (32ms):** đủ ngắn để thanh VU phản ứng nhanh, đủ dài để giá trị RMS ổn định.
+- **Chỉ vẽ OLED mỗi 2 khối** (khoảng 15 khung/giây): giảm thời gian bận bus I2C, và giảm khả năng reset trúng lúc đang truyền (bước 9).
+- **Vạch peak hold** giảm 0.5 dB mỗi khối (khoảng 15 dB/giây), giống đồng hồ VU thật, giúp nhìn thấy các tiếng ngắn như vỗ tay.
+
+**Trạng thái:** build thành công, **chưa nạp và chưa test trên phần cứng**. Lúc định nạp thì board đã bị rút khỏi máy.
+
+---
+
 ## Trạng thái hiện tại
 
 - [x] Kế hoạch tổng thể
@@ -367,4 +403,6 @@ Lệnh `sg` chạy một lệnh với quyền của một nhóm mà tài khoản
 - [x] Biên dịch và nạp `oled_test`: **OLED hoạt động, đã kiểm chứng trên phần cứng**
 - [x] Sơ đồ nối dây `docs/wiring.png`
 - [x] `requirements.txt` + `scripts/setup.sh`
-- [ ] Test mic INMP441 và loa MAX98357A (thu âm rồi phát lại)
+- [x] Code `audio_test` (VU meter cho mic), build thành công
+- [ ] Nạp `audio_test` và kiểm chứng mic INMP441 trên phần cứng
+- [ ] Test loa MAX98357A (thu âm rồi phát lại)

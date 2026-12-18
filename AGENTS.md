@@ -15,6 +15,10 @@ Read before working:
 | Path | What |
 |---|---|
 | `oled_test/` | ESP-IDF app: I2C scan + SSD1306 OLED test (framebuffer + 5x7 font, no LVGL) |
+| `audio_test/` | ESP-IDF app: INMP441 mic on I2S0 → RMS/dB SPL → VU meter on OLED + serial log |
+| `components/oled/` | Shared SSD1306 driver (I2C bus recovery, framebuffer, 5x7 font). Apps pull it in with `set(EXTRA_COMPONENT_DIRS ../components)` and `REQUIRES oled`. Put shared drivers here, never copy them into an app. |
+| `scripts/` | `setup.sh` (env check/install), `serial_log.py` (read the log without resetting the board) |
+| `docs/` | `wiring.svg` (source) and `wiring.png` (rendered with cairosvg from `.venv`) |
 | `KE_HOACH.md` | Plan |
 | `PROCESS.md` | Step log with reasoning and code explanations |
 

@@ -14,6 +14,10 @@ Hướng dẫn cho AI agent (Claude Code, Codex, Cursor...): [AGENTS.md](AGENTS.
 | Thư mục | Nội dung |
 |---|---|
 | [oled_test/](oled_test/) | Chương trình ESP-IDF test OLED: quét I2C, hiển thị chữ và hình động |
+| [audio_test/](audio_test/) | Test mic INMP441: đo mức âm (dB SPL), hiển thị VU meter và biểu đồ trên OLED |
+| [components/oled/](components/oled/) | Driver OLED SSD1306 dùng chung cho các project |
+| [scripts/](scripts/) | `setup.sh` (cài môi trường), `serial_log.py` (đọc log không reset) |
+| [docs/](docs/) | Sơ đồ nối dây |
 
 ## Sơ đồ nối OLED
 
