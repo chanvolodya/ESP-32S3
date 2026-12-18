@@ -1,7 +1,9 @@
 #include "oled.h"
 
 #include <string.h>
+#include "driver/gpio.h"
 #include "driver/i2c_master.h"
+#include "esp_rom_sys.h"
 #include "esp_lcd_panel_io.h"
 #include "esp_lcd_panel_ops.h"
 #include "esp_lcd_panel_ssd1306.h"
@@ -45,8 +47,55 @@ static const uint8_t FONT5X7[][5] = {
     {0x00,0x00,0x7F,0x00,0x00}, {0x00,0x41,0x36,0x08,0x00}, {0x02,0x01,0x02,0x04,0x02},                              // | } ~
 };
 
+/*
+ * Giải phóng bus I2C bị treo.
+ * Nếu ESP32 reset giữa lúc đang gửi dữ liệu, OLED (vẫn có điện) có thể kẹt giữa
+ * một byte và giữ SDA ở mức thấp mãi. Phát tối đa 9 xung SCL để OLED gửi nốt bit
+ * còn dở và nhả SDA, sau đó tạo điều kiện STOP để đưa bus về trạng thái rảnh.
+ */
+static void i2c_bus_recover(int sda, int scl)
+{
+    gpio_config_t io = {
+        .pin_bit_mask = (1ULL << sda) | (1ULL << scl),
+        .mode = GPIO_MODE_INPUT_OUTPUT_OD,
+        .pull_up_en = GPIO_PULLUP_ENABLE,
+    };
+    gpio_config(&io);
+    gpio_set_level(sda, 1);
+    gpio_set_level(scl, 1);
+    esp_rom_delay_us(10);
+
+    if (gpio_get_level(sda) == 0) {
+        ESP_LOGW(TAG, "SDA bi giu muc thap, dang giai phong bus I2C...");
+        for (int i = 0; i < 9 && gpio_get_level(sda) == 0; i++) {
+            gpio_set_level(scl, 0);
+            esp_rom_delay_us(5);
+            gpio_set_level(scl, 1);
+            esp_rom_delay_us(5);
+        }
+    }
+
+    /* STOP: SDA đi từ thấp lên cao trong khi SCL đang cao */
+    gpio_set_level(scl, 0);
+    esp_rom_delay_us(5);
+    gpio_set_level(sda, 0);
+    esp_rom_delay_us(5);
+    gpio_set_level(scl, 1);
+    esp_rom_delay_us(5);
+    gpio_set_level(sda, 1);
+    esp_rom_delay_us(5);
+
+    if (gpio_get_level(sda) == 0) {
+        ESP_LOGE(TAG, "Khong giai phong duoc SDA. Thu rut nguon OLED hoac kiem tra day.");
+    }
+    gpio_reset_pin(sda);
+    gpio_reset_pin(scl);
+}
+
 esp_err_t oled_init(int sda_gpio, int scl_gpio, uint8_t *found_addr)
 {
+    i2c_bus_recover(sda_gpio, scl_gpio);
+
     i2c_master_bus_config_t bus_cfg = {
         .i2c_port = I2C_NUM_0,
         .sda_io_num = sda_gpio,

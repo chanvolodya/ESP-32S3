@@ -1,0 +1,9 @@
+# Thư viện Python cho các công cụ phụ của project (KHÔNG phải ESP-IDF).
+# ESP-IDF tự quản lý môi trường Python riêng trong ~/.espressif/python_env/,
+# nên không liệt kê esptool, idf-component-manager... ở đây.
+#
+# Cài bằng: scripts/setup.sh  (tự tạo .venv và cài file này)
+# hoặc thủ công: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+pyserial>=3.5        # đọc log serial từ board mà không reset (scripts, agent)
+cairosvg>=2.7        # xuất docs/wiring.svg -> docs/wiring.png (cần libcairo2)

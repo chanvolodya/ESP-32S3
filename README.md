@@ -5,6 +5,10 @@ Trợ lý giọng nói AI kiểu XiaoZhi, tự custom trên **ESP32-S3-N16R8** v
 
 Kế hoạch chi tiết (phần cứng, firmware, server, lộ trình): [KE_HOACH.md](KE_HOACH.md)
 
+Nhật ký các bước đã làm và giải thích code: [PROCESS.md](PROCESS.md)
+
+Hướng dẫn cho AI agent (Claude Code, Codex, Cursor...): [AGENTS.md](AGENTS.md)
+
 ## Cấu trúc
 
 | Thư mục | Nội dung |
@@ -19,6 +23,19 @@ Kế hoạch chi tiết (phần cứng, firmware, server, lộ trình): [KE_HOAC
 | GND | GND |
 | SDA | GPIO41 |
 | SCL | GPIO42 |
+
+## Cài đặt trên máy mới
+
+Script kiểm tra và tự cài những gì còn thiếu: gói apt, quyền cổng serial, ESP-IDF v5.5, toolchain esp32s3, và `.venv` theo [requirements.txt](requirements.txt). Hỗ trợ Ubuntu/Debian.
+
+```bash
+scripts/setup.sh --check   # chỉ kiểm tra
+scripts/setup.sh           # kiểm tra và cài phần còn thiếu (cần sudo)
+```
+
+## Sơ đồ nối dây
+
+![Sơ đồ nối dây](docs/wiring.png)
 
 ## Biên dịch và nạp
 

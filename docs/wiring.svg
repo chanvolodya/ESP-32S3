@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="1200" height="860" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="600" y="42" text-anchor="middle" font-size="26" font-weight="bold" fill="#1a1a1a">Sơ đồ nối dây ESP32-S3-N16R8 · OLED · INMP441 · MAX98357A</text>
+  <text x="600" y="70" text-anchor="middle" font-size="14" fill="#555">Sơ đồ theo nhãn chân (không theo vị trí vật lý) · Pinout trùng XiaoZhi "bread-compact-wifi"</text>
+
+  <!-- ===================== WIRES (drawn first, under the boxes) ===================== -->
+  <g stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- OLED -->
+    <line x1="270" y1="190" x2="450" y2="190" stroke="#d62728"/>   <!-- VCC - 3V3 -->
+    <line x1="270" y1="225" x2="450" y2="225" stroke="#222222"/>   <!-- GND -->
+    <line x1="270" y1="260" x2="450" y2="260" stroke="#1f77b4"/>   <!-- SDA - 41 -->
+    <line x1="270" y1="295" x2="450" y2="295" stroke="#17becf"/>   <!-- SCL - 42 -->
+
+    <!-- INMP441 -->
+    <line x1="270" y1="420" x2="450" y2="420" stroke="#d62728"/>   <!-- VDD - 3V3 -->
+    <line x1="270" y1="455" x2="450" y2="455" stroke="#222222"/>   <!-- GND -->
+    <line x1="270" y1="490" x2="450" y2="490" stroke="#2ca02c"/>   <!-- WS - 4 -->
+    <line x1="270" y1="525" x2="450" y2="525" stroke="#9467bd"/>   <!-- SCK - 5 -->
+    <line x1="270" y1="560" x2="450" y2="560" stroke="#8c564b"/>   <!-- SD - 6 -->
+    <polyline points="270,595 320,595 320,455" stroke="#222222"/>  <!-- L/R - GND -->
+
+    <!-- MAX98357A -->
+    <line x1="750" y1="420" x2="930" y2="420" stroke="#ff7f0e"/>   <!-- 5V - VIN -->
+    <line x1="750" y1="455" x2="930" y2="455" stroke="#222222"/>   <!-- GND -->
+    <line x1="750" y1="490" x2="930" y2="490" stroke="#e377c2"/>   <!-- 7 - DIN -->
+    <line x1="750" y1="525" x2="930" y2="525" stroke="#9467bd"/>   <!-- 15 - BCLK -->
+    <line x1="750" y1="560" x2="930" y2="560" stroke="#2ca02c"/>   <!-- 16 - LRC -->
+
+    <!-- Speaker -->
+    <polyline points="1000,650 1000,700" stroke="#c0392b"/>
+    <polyline points="1080,650 1080,700" stroke="#34495e"/>
+  </g>
+
+  <!-- Junction dot for L/R -> GND -->
+  <circle cx="320" cy="455" r="6" fill="#222222"/>
+
+  <!-- ===================== ESP32-S3 BOARD ===================== -->
+  <rect x="450" y="110" width="300" height="600" rx="14" fill="#1e3a5f" stroke="#0f2238" stroke-width="3"/>
+  <rect x="540" y="130" width="120" height="80" rx="6" fill="#c9ced6" stroke="#8a929c" stroke-width="2"/>
+  <text x="600" y="166" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">ESP32-S3</text>
+  <text x="600" y="184" text-anchor="middle" font-size="12" fill="#1a1a1a">WROOM-1</text>
+  <text x="600" y="200" text-anchor="middle" font-size="12" fill="#1a1a1a">N16R8</text>
+  <text x="600" y="345" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff">ESP32-S3</text>
+  <text x="600" y="370" text-anchor="middle" font-size="15" fill="#d6e4f5">DevKitC-1 N16R8</text>
+  <text x="600" y="392" text-anchor="middle" font-size="12" fill="#9fb8d6">16MB Flash · 8MB PSRAM</text>
+
+  <!-- Left pin labels -->
+  <g font-size="15" font-weight="bold" fill="#ffffff">
+    <text x="470" y="195">3V3</text>
+    <text x="470" y="230">GND</text>
+    <text x="470" y="265">GPIO41</text>
+    <text x="470" y="300">GPIO42</text>
+    <text x="470" y="425">3V3</text>
+    <text x="470" y="460">GND</text>
+    <text x="470" y="495">GPIO4</text>
+    <text x="470" y="530">GPIO5</text>
+    <text x="470" y="565">GPIO6</text>
+  </g>
+  <!-- Right pin labels -->
+  <g font-size="15" font-weight="bold" fill="#ffffff" text-anchor="end">
+    <text x="730" y="425">5V</text>
+    <text x="730" y="460">GND</text>
+    <text x="730" y="495">GPIO7</text>
+    <text x="730" y="530">GPIO15</text>
+    <text x="730" y="565">GPIO16</text>
+  </g>
+  <!-- Pin dots -->
+  <g fill="#f1c40f" stroke="#7d6608" stroke-width="1.5">
+    <circle cx="450" cy="190" r="6"/><circle cx="450" cy="225" r="6"/><circle cx="450" cy="260" r="6"/><circle cx="450" cy="295" r="6"/>
+    <circle cx="450" cy="420" r="6"/><circle cx="450" cy="455" r="6"/><circle cx="450" cy="490" r="6"/><circle cx="450" cy="525" r="6"/><circle cx="450" cy="560" r="6"/>
+    <circle cx="750" cy="420" r="6"/><circle cx="750" cy="455" r="6"/><circle cx="750" cy="490" r="6"/><circle cx="750" cy="525" r="6"/><circle cx="750" cy="560" r="6"/>
+  </g>
+
+  <!-- USB ports -->
+  <rect x="490" y="690" width="80" height="34" rx="6" fill="#9aa3ad" stroke="#5d656e" stroke-width="2"/>
+  <text x="530" y="712" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">UART</text>
+  <rect x="630" y="690" width="80" height="34" rx="6" fill="#9aa3ad" stroke="#5d656e" stroke-width="2"/>
+  <text x="670" y="712" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">USB</text>
+  <text x="530" y="745" text-anchor="middle" font-size="12" fill="#333">↑ cắm cáp vào đây</text>
+  <text x="530" y="761" text-anchor="middle" font-size="12" fill="#333">(CH343 → /dev/ttyACM0)</text>
+  <!-- BOOT / RST -->
+  <rect x="470" y="620" width="60" height="28" rx="5" fill="#ecf0f1" stroke="#7f8c8d"/>
+  <text x="500" y="639" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">BOOT</text>
+  <rect x="670" y="620" width="60" height="28" rx="5" fill="#ecf0f1" stroke="#7f8c8d"/>
+  <text x="700" y="639" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">RST</text>
+  <text x="600" y="639" text-anchor="middle" font-size="11" fill="#d6e4f5">BOOT = GPIO0</text>
+
+  <!-- ===================== OLED ===================== -->
+  <rect x="60" y="140" width="210" height="190" rx="10" fill="#2c3e50" stroke="#1a252f" stroke-width="3"/>
+  <rect x="78" y="155" width="110" height="70" rx="4" fill="#0b1a2a" stroke="#5dade2" stroke-width="2"/>
+  <text x="133" y="186" text-anchor="middle" font-size="13" fill="#5dade2" font-family="monospace">ESP-AI</text>
+  <text x="133" y="206" text-anchor="middle" font-size="10" fill="#5dade2" font-family="monospace">128 x 64</text>
+  <text x="133" y="250" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">OLED 0.96"</text>
+  <text x="133" y="270" text-anchor="middle" font-size="12" fill="#bdc3c7">SSD1306 · I2C</text>
+  <text x="133" y="288" text-anchor="middle" font-size="12" fill="#bdc3c7">địa chỉ 0x3C</text>
+  <g font-size="14" font-weight="bold" fill="#ffffff" text-anchor="end">
+    <text x="258" y="195">VCC</text>
+    <text x="258" y="230">GND</text>
+    <text x="258" y="265">SDA</text>
+    <text x="258" y="300">SCL</text>
+  </g>
+  <g fill="#f1c40f" stroke="#7d6608" stroke-width="1.5">
+    <circle cx="270" cy="190" r="6"/><circle cx="270" cy="225" r="6"/><circle cx="270" cy="260" r="6"/><circle cx="270" cy="295" r="6"/>
+  </g>
+
+  <!-- ===================== INMP441 ===================== -->
+  <rect x="60" y="380" width="210" height="240" rx="10" fill="#1b5e20" stroke="#0d3311" stroke-width="3"/>
+  <circle cx="120" cy="460" r="30" fill="#c8c8c8" stroke="#7a7a7a" stroke-width="3"/>
+  <circle cx="120" cy="460" r="8" fill="#555"/>
+  <text x="120" y="520" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">INMP441</text>
+  <text x="120" y="540" text-anchor="middle" font-size="12" fill="#c8e6c9">Mic I2S</text>
+  <g font-size="14" font-weight="bold" fill="#ffffff" text-anchor="end">
+    <text x="258" y="425">VDD</text>
+    <text x="258" y="460">GND</text>
+    <text x="258" y="495">WS</text>
+    <text x="258" y="530">SCK</text>
+    <text x="258" y="565">SD</text>
+    <text x="258" y="600">L/R</text>
+  </g>
+  <g fill="#f1c40f" stroke="#7d6608" stroke-width="1.5">
+    <circle cx="270" cy="420" r="6"/><circle cx="270" cy="455" r="6"/><circle cx="270" cy="490" r="6"/><circle cx="270" cy="525" r="6"/><circle cx="270" cy="560" r="6"/><circle cx="270" cy="595" r="6"/>
+  </g>
+  <text x="165" y="642" text-anchor="middle" font-size="12" fill="#222">L/R nối GND → chọn kênh trái</text>
+
+  <!-- ===================== MAX98357A ===================== -->
+  <rect x="930" y="380" width="210" height="270" rx="10" fill="#6a1b9a" stroke="#3d0f59" stroke-width="3"/>
+  <text x="1065" y="470" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">MAX98357A</text>
+  <text x="1065" y="490" text-anchor="middle" font-size="12" fill="#e1bee7">Ampli I2S 3W</text>
+  <g font-size="14" font-weight="bold" fill="#ffffff">
+    <text x="942" y="425">VIN</text>
+    <text x="942" y="460">GND</text>
+    <text x="942" y="495">DIN</text>
+    <text x="942" y="530">BCLK</text>
+    <text x="942" y="565">LRC</text>
+    <text x="942" y="600" fill="#d7bde2">GAIN · SD</text>
+    <text x="942" y="618" font-size="11" font-weight="normal" fill="#d7bde2">để trống</text>
+  </g>
+  <g fill="#f1c40f" stroke="#7d6608" stroke-width="1.5">
+    <circle cx="930" cy="420" r="6"/><circle cx="930" cy="455" r="6"/><circle cx="930" cy="490" r="6"/><circle cx="930" cy="525" r="6"/><circle cx="930" cy="560" r="6"/>
+  </g>
+  <!-- Speaker terminals -->
+  <g font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">
+    <text x="1000" y="640">+</text>
+    <text x="1080" y="640">−</text>
+  </g>
+  <circle cx="1000" cy="650" r="6" fill="#f1c40f" stroke="#7d6608" stroke-width="1.5"/>
+  <circle cx="1080" cy="650" r="6" fill="#f1c40f" stroke="#7d6608" stroke-width="1.5"/>
+
+  <!-- Speaker -->
+  <g transform="translate(1040,745)">
+    <rect x="-75" y="-45" width="150" height="90" rx="12" fill="#2d3436" stroke="#111" stroke-width="3"/>
+    <circle cx="0" cy="0" r="34" fill="#636e72" stroke="#111" stroke-width="3"/>
+    <circle cx="0" cy="0" r="13" fill="#2d3436"/>
+  </g>
+  <polyline points="1000,700 1000,712" stroke="#c0392b" stroke-width="4"/>
+  <polyline points="1080,700 1080,712" stroke="#34495e" stroke-width="4"/>
+  <text x="1040" y="812" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">Loa 4Ω 3W / 8Ω 2W</text>
+
+  <!-- ===================== LEGEND ===================== -->
+  <g transform="translate(790,110)">
+    <rect x="0" y="0" width="360" height="230" rx="10" fill="#f7f9fb" stroke="#ccd3da"/>
+    <text x="16" y="28" font-size="15" font-weight="bold" fill="#222">Màu dây</text>
+    <g stroke-width="5" stroke-linecap="round">
+      <line x1="16" y1="52" x2="56" y2="52" stroke="#d62728"/>
+      <line x1="16" y1="78" x2="56" y2="78" stroke="#ff7f0e"/>
+      <line x1="16" y1="104" x2="56" y2="104" stroke="#222222"/>
+      <line x1="16" y1="130" x2="56" y2="130" stroke="#1f77b4"/>
+      <line x1="16" y1="156" x2="56" y2="156" stroke="#17becf"/>
+      <line x1="190" y1="52" x2="230" y2="52" stroke="#9467bd"/>
+      <line x1="190" y1="78" x2="230" y2="78" stroke="#2ca02c"/>
+      <line x1="190" y1="104" x2="230" y2="104" stroke="#8c564b"/>
+      <line x1="190" y1="130" x2="230" y2="130" stroke="#e377c2"/>
+    </g>
+    <g font-size="13" fill="#222">
+      <text x="66" y="57">3.3V</text>
+      <text x="66" y="83">5V</text>
+      <text x="66" y="109">GND</text>
+      <text x="66" y="135">I2C SDA</text>
+      <text x="66" y="161">I2C SCL</text>
+      <text x="240" y="57">I2S clock (BCLK)</text>
+      <text x="240" y="83">I2S WS / LRC</text>
+      <text x="240" y="109">I2S data vào</text>
+      <text x="240" y="135">I2S data ra</text>
+    </g>
+    <text x="16" y="192" font-size="12" fill="#555">Mic và loa dùng 2 bộ I2S riêng:</text>
+    <text x="16" y="210" font-size="12" fill="#555">I2S0 (mic, 16kHz) · I2S1 (loa, 24kHz)</text>
+  </g>
+
+  <!-- ===================== NOTES ===================== -->
+  <g transform="translate(60,670)">
+    <text x="0" y="0" font-size="15" font-weight="bold" fill="#b03a2e">Lưu ý</text>
+    <g font-size="13" fill="#222">
+      <text x="0" y="24">• OLED dùng 3.3V (không dùng 5V: pull-up I2C sẽ lên 5V).</text>
+      <text x="0" y="46">• MAX98357A dùng 5V cho loa to hơn.</text>
+      <text x="0" y="68">• Không dùng GPIO26–32, 35–37</text>
+      <text x="0" y="86">  (flash / PSRAM octal).</text>
+      <text x="0" y="108">• Mic đặt xa loa để tránh tiếng vọng.</text>
+      <text x="0" y="130">• Chung GND cho tất cả module.</text>
+    </g>
+  </g>
+</svg>
